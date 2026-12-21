@@ -5,34 +5,30 @@ import re
 from pathlib import Path
 
 
-ENTRY = """Good Girl-inspired, my own light perfume; not the original formula. Makes 50g.
-Buy skin-safe, alcohol-soluble absolutes, all at 10% by weight in perfumer's alcohol; almond: prussic-acid-free bitter almond oil at 10%.
-1. Make 1% almond: mix 1g almond 10% + 9g perfumer's alcohol; save surplus.
-2. Use a kitchen scale; weigh into a clean glass bottle, zeroing each time:
-Bright floral heart:
-7g jasmine sambac 10%
-4g tuberose 10%
-Coffee and cacao middle:
-2g coffee 10%
-4g cacao 10%
-Sweet almond, tonka and vanilla base:
-3g almond 1%
-2g tonka bean 10%
-6g vanilla 10%
-22g perfumer's alcohol. Total 50g. Potent tuberose, coffee and almond are kept low.
-3. Cap, shake, label and date. Cure (macerate) 3 weeks cool and dark; shake daily.
-4. Chill capped 1 hour; filter through a paper coffee filter into a spray bottle.
-Wear gloves; ventilate; no flames (alcohol burns). Keep from eyes, kids and pets. Patch test: dab inner forearm; wait 48 hours before wider use. If red or itchy, stop and wash off."""
+ENTRY = """Petal & Bean | Inspired by Carolina Herrera Good Girl | 50 g
+Order clear dilutions by weight in 95% perfumer's ethanol. Use only if the supplier confirms the full recipe meets IFRA Category 4 skin perfume limits.
+
+22 g plain 95% perfumer's ethanol
+7 g jasmine sambac absolute 10%
+4 g tuberose absolute 10%
+1 g roasted coffee bean absolute 10%
+5 g cacao absolute 10%
+2 g tonka bean absolute 10%
+6 g vanilla absolute 10%
+3 g synthetic benzaldehyde 1% (cyanide-free almond)
+
+Bright jasmine lifts creamy tuberose over coffee-dusted cacao. Tonka and vanilla echo the sweet almond opening.
+
+Ventilate. Wear nitrile gloves. No heat, sparks or flames. Set a clean, dry glass bottle on a kitchen scale reading 0.1 g. Add in order, zeroing before each pour. Cap and swirl. Cure 3 weeks in a cool, dark cupboard, swirling daily. Don't wear if cloudy or separated.
+Patch test a dab of finished perfume on intact inner arm. Wait 48 hours. If irritated, wash off at once and stop. Avoid eyes and broken skin."""
 
 
 def main():
     if not 1 <= len(ENTRY) <= 1000 or not ENTRY.strip() or ENTRY.endswith(("\n", "\r")):
         raise SystemExit("Invalid entry text: length, whitespace or trailing newline.")
 
-    _, _, weighing = ENTRY.partition("Bright floral heart:")
-    weighing, _, stated_total = weighing.partition("Total ")
-    weights = re.findall(r"^(\d+)g\b", weighing, flags=re.MULTILINE)
-    total = re.match(r"(\d+)g\b", stated_total)
+    weights = re.findall(r"^(\d+) g ", ENTRY, flags=re.MULTILINE)
+    total = re.search(r"(\d+) g$", ENTRY.splitlines()[0])
     if not total or sum(map(int, weights)) != int(total.group(1)):
         raise SystemExit("Recipe weights do not match total.")
 
