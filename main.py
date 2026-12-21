@@ -5,22 +5,25 @@ import re
 from pathlib import Path
 
 
-ENTRY = """Petal & Bean | Inspired by Carolina Herrera Good Girl | 50 g
-Order clear dilutions by weight in 95% perfumer's ethanol. Use only if the supplier confirms the full recipe meets IFRA Category 4 skin perfume limits.
+ENTRY = """Petal & Bean | Inspired by Good Girl | 50 g
+Buy clear dilutions in 95% perfumer's ethanol (% by weight). Use only if the supplier confirms the full mix meets IFRA Category 4 limits for skin perfume.
 
 22 g plain 95% perfumer's ethanol
+Heart | Bright jasmine over creamy tuberose
 7 g jasmine sambac absolute 10%
 4 g tuberose absolute 10%
-1 g roasted coffee bean absolute 10%
-5 g cacao absolute 10%
+Middle | Cacao over coffee
+2 g roasted coffee bean absolute 10%
+4 g cacao absolute 10%
+Sweet base
 2 g tonka bean absolute 10%
 6 g vanilla absolute 10%
-3 g synthetic benzaldehyde 1% (cyanide-free almond)
+3 g almond note (cyanide-free synthetic benzaldehyde 1%)
 
-Bright jasmine lifts creamy tuberose over coffee-dusted cacao. Tonka and vanilla echo the sweet almond opening.
-
-Ventilate. Wear nitrile gloves. No heat, sparks or flames. Set a clean, dry glass bottle on a kitchen scale reading 0.1 g. Add in order, zeroing before each pour. Cap and swirl. Cure 3 weeks in a cool, dark cupboard, swirling daily. Don't wear if cloudy or separated.
-Patch test a dab of finished perfume on intact inner arm. Wait 48 hours. If irritated, wash off at once and stop. Avoid eyes and broken skin."""
+1. Ventilate. Wear nitrile gloves and goggles. No heat, sparks or flames. Avoid eyes and broken skin.
+2. Put a clean, dry 100 mL glass bottle on a 0.1 g kitchen scale. Add in order, slowly. Zero before each pour.
+3. Cap and swirl. Cure 3 weeks in a cool, dark spot. Swirl daily. Don't wear if cloudy or separated.
+4. Patch test a dab of finished perfume on intact inner arm. Wait 48 hours before wear. If irritated, wash off at once and stop."""
 
 
 def main():
